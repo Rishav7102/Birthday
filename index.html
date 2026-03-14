@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday! 🎉</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.0.19/dist/sweetalert2.all.min.js"></script>
+    <script src="https://unpkg.com/typeit@8.7.0/dist/index.umd.js"></script>
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="background-stars" id="backgroundStars"></div>
+    <canvas id="particlesCanvas"></canvas>
+    <div class="balloons-container" id="balloonsContainer"></div>
+    
+    <!-- Act 1: Gift Opening Scene -->
+    <div class="scene" id="giftScene">
+        <div id="giftContent">
+            <div class="gift-box-v2" id="giftBoxV2">
+                <img src="assets/images/gift-button.png" alt="Open Gift" />
+            </div>
+            <p id="giftText">
+                <span style="font-style: italic; color: rgb(255, 215, 0);">Open the gift, cutie :3</span>
+            </p>
+        </div>
+    </div>
+
+    <!-- Name Reveal Scene -->
+    <div class="name-reveal hidden" id="nameReveal">
+        <h1 class="birthday-name">Happy Birthday<br><span id="friendName">Beautiful Soul</span> 🎂!</h1>
+    </div>
+
+
+    <!-- Act 2: Interactive Messages Scene -->
+    <div class="scene hidden" id="messagesScene">
+        <div class="messages-container">
+            <div class="sticker-collection">
+                <img src="https://media.tenor.com/4Ijycn6xFzUAAAAj/mochi-blue-roses.gif" class="message-sticker" id="fotostiker" />
+                <img src="https://feeldreams.github.io/bunga.gif" class="message-sticker hidden" id="fotostiker1" />
+                <img src="https://feeldreams.github.io/pandacoklat.gif" class="message-sticker hidden" id="fotostiker2" />
+                <img src="https://media.tenor.com/snFoLI-S9CQAAAAj/milk-and-mocha.gif" class="message-sticker hidden" id="fotostiker3" />
+                <img src="https://feeldreams.github.io/emawh.gif" class="message-sticker hidden" id="fotostiker4" />
+                <img src="https://feeldreams.github.io/pandacoklat.gif" class="message-sticker hidden" id="fotostiker5" />
+            </div>
+            
+            <div>
+                <blockquote id="bq" data-text="💞">
+                    <p id="kalimat">Happy Birthday, gorgeous! Today is all about celebrating you.</p>
+                    
+                    <p id="pesan1">Tap here for your birthday surprise! 🎉</p>
+                    <div id="kolombaru">
+                        <li id="lv1">🎂</li>
+                        <li id="lv2">🎁</li>
+                        <li id="lv3">🥳</li>
+                        <li id="lv4">💖</li>
+                    </div>
+                    
+                    <p id="pesan2">You shine brighter every year! ✨</p>
+                    <p id="pesan3">Do you know what makes today extra special?</p>
+                    <p id="pesan4" class="sty2">It's your birthday!</p>
+                    <p id="pesan5" class="sty2">Today, I wish you a year filled with laughter, love, and unforgettable moments.</p>
+                    <p id="pesan6" class="sty2">Remember, you deserve every happiness in the world. Celebrate big and enjoy every moment!</p>
+                    
+                    <p id="opsL">Tap to continue the celebration!</p>
+                </blockquote>
+            </div>
+            
+            <div id="Tombol"><a id="By">💌 Next</a></div>
+        </div>
+    </div>
+    <!-- Act 3: Constellation Scene -->
+    <div class="scene hidden" id="mainScene">
+        <canvas id="constellationCanvas"></canvas>
+        
+        <!-- Birthday Cake -->
+        <div class="birthday-cake">
+            <div class="cake-layer cake-top"></div>
+            <div class="cake-layer cake-middle"></div>
+            <div class="cake-layer cake-bottom"></div>
+            <div class="candle candle-1"><div class="flame"></div></div>
+            <div class="candle candle-2"><div class="flame"></div></div>
+            <div class="candle candle-3"><div class="flame"></div></div>
+        </div>
+
+        <!-- Progress Indicator -->
+        <div class="progress-indicator">
+            <span id="progressText">0/10 wishes unlocked ✨</span>
+            <div class="progress-bar-container">
+                <div class="progress-bar-fill" id="progressBarFill"></div>
+            </div>
+        </div>
+
+        <!-- Hint Arrow -->
+        <div class="hint-arrow" id="hintArrow">
+            <span>👆 Click the stars!</span>
+        </div>
+
+        <!-- Interactive Stars -->
+        <div class="stars-container" id="starsContainer"></div>
+    </div>
+
+    <!-- Star Content Modal -->
+    <div class="star-content hidden" id="starContent">
+        <div class="content-inner" id="contentInner"></div>
+    </div>
+
+    <!-- Act 4: Finale Scene -->
+    <div class="scene hidden" id="finaleScene">
+        <canvas id="fireworksCanvas"></canvas>
+        <div class="finale-message">
+            <h1 class="finale-text">HAPPY BIRTHDAY<br><span id="finaleName">Beautiful Soul</span> 🎂!</h1>
+        </div>
+        <div class="action-buttons">
+            <button class="btn-replay" id="btnReplay">🔄 Replay Magic</button>
+            <button class="btn-save" id="btnSave">📸 Save This Moment</button>
+            <button class="btn-share" id="btnShare">💝 Share Love</button>
+        </div>
+        
+        <div class="final-message" id="finalMessage">
+            <p>May this year bring you endless joy, love, and beautiful memories! 💖</p>
+            <p>You deserve all the happiness in the world! 🌟</p>
+        </div>
+    </div>
+
+    <!-- Music Control -->
+    <button class="music-toggle" id="musicToggle">🎵</button>
+    <audio id="backgroundMusic" loop>
+        <source src="assets/music/birthday-music.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- GSAP Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="messages.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

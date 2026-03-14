@@ -1,0 +1,1017 @@
+/* CSS Variables */
+:root {
+    --pink: #FFB6C1;
+    --rose: #FF69B4;
+    --purple: #DDA0DD;
+    --lavender: #E6E6FA;
+    --deep-purple: #9370DB;
+    --gold: #FFD700;
+    --white: #FFFFFF;
+}
+
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden;
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"><circle cx="10" cy="10" r="8" fill="%23FFD700" opacity="0.6"/></svg>'), auto;
+    background: linear-gradient(to bottom, #ffe1e1, #ff217de0), url('assets/images/background.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    height: 100vh;
+    position: relative;
+    transition: background 1s ease;
+}
+
+body.purple-bg {
+    background: linear-gradient(135deg, #1a0033 0%, #330066 50%, #4d0066 100%);
+}
+
+/* Background Stars */
+.background-stars {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 3s infinite;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* Particles Canvas */
+#particlesCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Balloons Container */
+.balloons-container {
+    position: fixed;
+    bottom: -100px;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.balloon {
+    position: absolute;
+    width: 50px;
+    height: 65px;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    animation: float-up 15s linear infinite;
+    pointer-events: auto;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.balloon:hover {
+    transform: scale(1.1);
+}
+
+.balloon::before {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    width: 2px;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateX(-50%);
+}
+
+.balloon::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    background: inherit;
+    border-radius: 50%;
+    transform: translateX(-50%);
+}
+
+@keyframes float-up {
+    0% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-120vh) translateX(50px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Scene Management */
+.scene {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    transition: opacity 0.5s;
+}
+
+.scene.hidden {
+    opacity: 0;
+    pointer-events: none;
+    display: none;
+}
+
+/* Act 1: Gift Scene */
+#giftContent {
+    text-align: center;
+    z-index: 15;
+}
+
+.gift-box-v2 {
+    cursor: pointer;
+    transition: transform 0.3s;
+    animation: pulse 2s infinite;
+    margin-bottom: 20px;
+}
+
+.gift-box-v2:hover {
+    transform: scale(0.95);
+}
+
+.gift-box-v2 img {
+    width: 320px;
+    height: auto;
+    display: inline-block;
+    filter: drop-shadow(0 10px 30px rgba(255, 105, 180, 0.5));
+    transition: all 0.3s ease;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+#giftText {
+    font-size: 1.3rem;
+    letter-spacing: 2px;
+    font-weight: 700;
+    text-shadow: 1px 1px 2px rgb(10 3 3 / 67%);
+    animation: bounce 1s infinite;
+    backdrop-filter: blur(8px);
+    padding: 10px 20px;
+    border-radius: 10px;
+    display: inline-block;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Name Reveal Scene */
+.name-reveal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 20;
+    background: radial-gradient(circle, rgba(255, 105, 180, 0.3), transparent);
+    transition: opacity 0.5s;
+}
+
+.name-reveal.hidden {
+    opacity: 0;
+    pointer-events: none;
+    display: none;
+}
+
+.birthday-name {
+    font-size: 4rem;
+    color: #FFFFFF;
+    text-align: center;
+    font-weight: bold;
+    text-shadow: 0 0 20px #FF1493, 0 0 40px #FF69B4, 0 0 60px #C71585;
+    animation: glitter 2s infinite;
+}
+
+.birthday-name span {
+    display: block;
+    font-size: 5rem;
+    color: #FFFFFF;
+    text-shadow: 0 0 20px #FF1493, 0 0 40px #FF69B4, 0 0 60px #C71585;
+    margin-top: 10px;
+}
+
+@keyframes glitter {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.5); }
+}
+
+/* Act 2: Messages Scene */
+.messages-container {
+    text-align: center;
+    z-index: 15;
+    max-width: 600px;
+    width: 90%;
+}
+
+.sticker-collection {
+    margin-bottom: 20px;
+    min-height: 140px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.message-sticker {
+    width: 120px;
+    height: 120px;
+    animation: rto 0.8s infinite alternate;
+    background: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 30px rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    padding: 10px;
+    transition: all 0.5s ease;
+}
+
+.message-sticker.hidden {
+    display: none;
+}
+
+@keyframes rto {
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+}
+
+.message-box {
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: rgba(255, 255, 255, 0.3) 0px 7px 29px 0px;
+    border: 2px solid rgba(255, 215, 0, 0.3);
+}
+
+#typedMessage {
+    color: white;
+    font-size: 18px;
+    line-height: 1.6;
+    min-height: 60px;
+    font-weight: 600;
+}
+
+#typedMessage2, #typedMessage3, #typedMessage4 {
+    color: white;
+    font-size: 18px;
+    line-height: 1.6;
+    margin-top: 15px;
+    font-weight: 600;
+}
+
+.tap-prompt {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 14px;
+    margin-top: 20px;
+    text-align: right;
+    font-style: italic;
+}
+
+.emoji-selector {
+    margin-top: 20px;
+}
+
+.emoji-prompt {
+    color: var(--gold);
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.emoji-grid {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.emoji-item {
+    font-size: 40px;
+    cursor: pointer;
+    transition: all 0.3s;
+    opacity: 0.8;
+}
+
+.emoji-item:hover {
+    transform: scale(1.2);
+    opacity: 1;
+}
+
+.emoji-item.collected {
+    opacity: 0 !important;
+    transform: scale(0.5);
+    pointer-events: none;
+    display: none;
+}
+
+.continue-btn {
+    margin-top: 25px;
+    padding: 15px 30px;
+    background: linear-gradient(135deg, var(--purple), var(--rose));
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 5px 20px rgba(255, 105, 180, 0.5);
+}
+
+.continue-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(255, 105, 180, 0.7);
+}
+
+/* Birthday Cake */
+.birthday-cake {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 12;
+    animation: cake-bounce 3s infinite;
+}
+
+@keyframes cake-bounce {
+    0%, 100% { transform: translateY(0) scale(1); }
+    25% { transform: translateY(-15px) scale(1.05); }
+    50% { transform: translateY(-20px) scale(1.1); }
+    75% { transform: translateY(-15px) scale(1.05); }
+}
+
+.cake-layer {
+    border-radius: 10px;
+    position: relative;
+}
+
+.cake-bottom {
+    width: 120px;
+    height: 30px;
+    background: linear-gradient(135deg, var(--rose), var(--pink));
+    box-shadow: 0 5px 15px rgba(255, 105, 180, 0.5);
+}
+
+.cake-middle {
+    width: 100px;
+    height: 25px;
+    background: linear-gradient(135deg, var(--purple), var(--lavender));
+    margin: 0 auto;
+    box-shadow: 0 5px 15px rgba(221, 160, 221, 0.5);
+}
+
+.cake-top {
+    width: 80px;
+    height: 20px;
+    background: linear-gradient(135deg, var(--rose), var(--pink));
+    margin: 0 auto;
+    box-shadow: 0 5px 15px rgba(255, 105, 180, 0.5);
+}
+
+.candle {
+    position: absolute;
+    width: 6px;
+    height: 25px;
+    background: var(--gold);
+    border-radius: 3px;
+    top: -25px;
+}
+
+.candle-1 { left: 20px; }
+.candle-2 { left: 50%; transform: translateX(-50%); }
+.candle-3 { right: 20px; }
+
+.flame {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 15px;
+    background: radial-gradient(circle, var(--gold), var(--rose));
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    animation: flicker 0.3s infinite;
+}
+
+@keyframes flicker {
+    0%, 100% { transform: translateX(-50%) scale(1); opacity: 1; }
+    50% { transform: translateX(-50%) scale(1.1); opacity: 0.8; }
+}
+
+/* Progress Indicator */
+.progress-indicator {
+    position: fixed;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 12;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 15px 30px;
+    border-radius: 50px;
+    border: 2px solid rgba(255, 215, 0, 0.3);
+}
+
+#progressText {
+    color: var(--gold);
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-shadow: 0 0 10px var(--gold);
+    margin-bottom: 10px;
+    display: block;
+}
+
+.progress-bar-container {
+    width: 100%;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--gold), var(--rose));
+    border-radius: 10px;
+    transition: width 0.5s ease;
+    box-shadow: 0 0 10px var(--gold);
+}
+
+/* Hint Arrow */
+.hint-arrow {
+    position: fixed;
+    top: 25%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 12;
+    text-align: center;
+    animation: bounce-hint 2s infinite;
+    pointer-events: none;
+}
+
+.hint-arrow span {
+    color: var(--gold);
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-shadow: 0 0 10px var(--gold), 0 0 20px var(--rose);
+    background: rgba(0, 0, 0, 0.5);
+    padding: 10px 20px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+}
+
+@keyframes bounce-hint {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-15px); }
+}
+
+.hint-arrow.hidden {
+    display: none;
+}
+
+/* Stars Container */
+.stars-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    z-index: 11;
+}
+
+.interactive-star {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    transition: transform 0.3s;
+    filter: drop-shadow(0 0 10px var(--gold));
+}
+
+.interactive-star:hover {
+    transform: scale(1.3);
+    filter: drop-shadow(0 0 20px var(--gold));
+}
+
+.interactive-star.clicked {
+    animation: star-pulse 1s;
+}
+
+@keyframes star-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.5); }
+}
+
+.star-icon {
+    width: 100%;
+    height: 100%;
+    fill: var(--gold);
+    filter: drop-shadow(0 0 5px var(--gold));
+}
+
+.interactive-star.unclicked .star-icon {
+    animation: glow-pulse 2s infinite, star-hint 3s infinite;
+}
+
+@keyframes glow-pulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+
+@keyframes star-hint {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.interactive-star.clicked .star-icon {
+    fill: var(--gold);
+    filter: drop-shadow(0 0 15px var(--gold)) brightness(1.5);
+}
+
+/* Star Content */
+.star-content {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+    transition: opacity 0.3s;
+}
+
+.star-content.hidden {
+    display: none !important;
+}
+
+.content-inner {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(255, 105, 180, 0.5);
+    text-align: center;
+    border: 3px solid var(--gold);
+    max-width: 500px;
+    width: 90%;
+}
+
+.content-inner img {
+    max-width: 100%;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.content-inner p {
+    font-size: 1.5rem;
+    color: var(--deep-purple);
+    font-family: 'Dancing Script', cursive;
+    line-height: 1.6;
+    text-shadow: 1px 1px 2px rgba(255, 105, 180, 0.3);
+}
+
+/* Constellation Canvas */
+#constellationCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+    pointer-events: none;
+}
+
+/* Finale Scene */
+#fireworksCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+}
+
+.finale-message {
+    position: relative;
+    z-index: 15;
+}
+
+.finale-text {
+    font-size: 5rem;
+    color: var(--gold);
+    text-align: center;
+    font-weight: bold;
+    text-shadow: 0 0 30px var(--gold), 0 0 60px var(--rose);
+    animation: finale-glow 1.5s infinite;
+}
+
+.finale-text span {
+    display: block;
+    font-size: 6rem;
+    background: linear-gradient(45deg, var(--rose), var(--purple), var(--gold), var(--pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: rainbow-shift 3s infinite;
+}
+
+@keyframes finale-glow {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.5); }
+}
+
+@keyframes rainbow-shift {
+    0% { filter: hue-rotate(0deg); }
+    100% { filter: hue-rotate(360deg); }
+}
+
+/* Action Buttons */
+.action-buttons {
+    position: fixed;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 20px;
+    z-index: 16;
+}
+
+.action-buttons button {
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+.btn-replay {
+    background: linear-gradient(135deg, var(--purple), var(--rose));
+    color: white;
+}
+
+.btn-save {
+    background: linear-gradient(135deg, var(--gold), var(--pink));
+    color: white;
+}
+
+.btn-share {
+    background: linear-gradient(135deg, var(--rose), var(--purple));
+    color: white;
+}
+
+.action-buttons button:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(255, 105, 180, 0.5);
+}
+
+/* Final Message */
+.final-message {
+    position: fixed;
+    bottom: 150px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    z-index: 16;
+    opacity: 0;
+    animation: fadeInMessage 2s 3s forwards;
+    max-width: 90%;
+}
+
+.final-message p {
+    color: var(--gold);
+    font-size: 1.3rem;
+    margin: 10px 0;
+    text-shadow: 0 0 10px var(--gold);
+    font-weight: bold;
+}
+
+@keyframes fadeInMessage {
+    to { opacity: 1; }
+}
+
+/* Music Toggle */
+.music-toggle {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(135deg, var(--purple), var(--rose));
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    z-index: 100;
+    box-shadow: 0 5px 20px rgba(255, 105, 180, 0.5);
+    transition: all 0.3s;
+}
+
+.music-toggle:hover {
+    transform: scale(1.1);
+}
+
+.music-toggle.muted {
+    opacity: 0.5;
+}
+
+/* Utility Classes */
+.hidden {
+    display: none !important;
+}
+
+/* Cursor Sparkle Trail */
+.cursor-sparkle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 10000;
+    font-size: 1rem;
+    user-select: none;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .birthday-name {
+        font-size: 2rem;
+    }
+    
+    .birthday-name span {
+        font-size: 2.5rem;
+    }
+    
+    .finale-text {
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+    }
+    
+    .finale-text span {
+        font-size: 3rem;
+    }
+    
+    .gift-box-v2 img {
+        width: 200px;
+    }
+    
+    .gift-fallback {
+        font-size: 150px;
+    }
+    
+    #giftText {
+        font-size: 18px;
+    }
+    
+    .birthday-cake {
+        transform: scale(0.7);
+        bottom: 10px;
+        right: 10px;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+        gap: 10px;
+        bottom: 20px;
+    }
+    
+    .action-buttons button {
+        width: 100%;
+        max-width: 250px;
+    }
+    
+    .final-message {
+        bottom: 180px;
+        width: 90%;
+        padding: 0 10px;
+    }
+    
+    .final-message p {
+        font-size: 1rem;
+        margin: 5px 0;
+    }
+    
+    .progress-indicator {
+        top: 20px;
+        padding: 10px 20px;
+    }
+    
+    #progressText {
+        font-size: 1rem;
+    }
+    
+    .hint-arrow span {
+        font-size: 1.2rem;
+        padding: 8px 15px;
+    }
+    
+    .interactive-star {
+        width: 35px;
+        height: 35px;
+    }
+    
+    .message-box {
+        padding: 20px;
+    }
+    
+    #typedMessage {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .birthday-name {
+        font-size: 1.5rem;
+    }
+    
+    .birthday-name span {
+        font-size: 2rem;
+    }
+    
+    .finale-text {
+        font-size: 2rem;
+        margin-bottom: 30px;
+    }
+    
+    .finale-text span {
+        font-size: 2.5rem;
+    }
+    
+    .final-message {
+        bottom: 200px;
+    }
+    
+    .final-message p {
+        font-size: 0.9rem;
+    }
+    
+    .action-buttons {
+        bottom: 15px;
+    }
+    
+    .action-buttons button {
+        padding: 12px 20px;
+        font-size: 1rem;
+    }
+    
+    .content-inner {
+        padding: 25px;
+    }
+    
+    .content-inner p {
+        font-size: 1.2rem;
+    }
+}
+
+
+/* Blockquote for Messages */
+blockquote {
+    position: absolute;
+    opacity: 0;
+    visibility: hidden;
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 20px;
+    padding: 30px;
+    transform: scale(0.1);
+    transition: all 1s ease;
+    color: white;
+    max-width: 600px;
+    width: 90%;
+    box-shadow: rgba(255, 255, 255, 0.3) 0px 7px 29px 0px;
+    border: 2px solid rgba(255, 215, 0, 0.3);
+}
+
+blockquote::before {
+    content: attr(data-text);
+    opacity: 0.7;
+    position: absolute;
+    left: 15px;
+    top: 15px;
+    font-size: 20px;
+}
+
+blockquote p {
+    font-size: 18px;
+    line-height: 1.6;
+    margin: 15px 0;
+    font-weight: 600;
+}
+
+blockquote p:not(#opsL, #kalimat, .sty2) {
+    display: none;
+}
+
+blockquote .sty2 {
+    font-size: 16px;
+    line-height: 1.4em;
+}
+
+#kolombaru {
+    position: absolute;
+    opacity: 0;
+    transform: scale(0.1);
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin: 20px 0;
+    list-style: none;
+    padding: 0;
+    transition: all 1s ease;
+}
+
+#kolombaru li {
+    font-size: 40px;
+    cursor: pointer;
+    transition: all 0.3s;
+    opacity: 0.8;
+}
+
+#kolombaru li:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+#opsL {
+    text-align: right;
+    font-size: 14px;
+    opacity: 0;
+    font-style: italic;
+    margin-top: 20px;
+    color: rgba(255, 255, 255, 0.8);
+    transition: all 0.2s ease;
+}
+
+#Tombol {
+    opacity: 0;
+    transform: scale(0.1);
+    transition: all 1s ease;
+    margin-top: 20px;
+}
+
+#Tombol a {
+    display: inline-block;
+    padding: 15px 30px;
+    background: linear-gradient(135deg, var(--purple), var(--rose));
+    color: white;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 18px;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 5px 20px rgba(255, 105, 180, 0.5);
+    transition: all 0.3s;
+}
+
+#Tombol a:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(255, 105, 180, 0.7);
+}
+
+#fotostiker {
+    display: inline-flex;
+    opacity: 1;
+    transform: scale(1);
+    transition: all 0.7s ease;
+}
